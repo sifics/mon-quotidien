@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f5f7" media="(prefers-color-scheme: light)">
+  <title>Mon Quotidien</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <p class="date" id="today-date"></p>
+      <h1 id="greeting">Bonjour</h1>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="refresh-btn" aria-label="Actualiser" title="Actualiser">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg>
+      </button>
+      <button class="icon-btn" id="settings-btn" aria-label="Réglages" title="Réglages">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="grid">
+    <section class="card" id="card-weather" data-block="weather" aria-labelledby="h-weather">
+      <div class="card-head">
+        <h2 id="h-weather"><span class="dot dot-weather"></span>Météo</h2>
+        <span class="meta" id="weather-meta"></span>
+      </div>
+      <div class="card-body" id="weather-body"></div>
+    </section>
+
+    <section class="card" id="card-commute" data-block="commute" aria-labelledby="h-commute">
+      <div class="card-head">
+        <h2 id="h-commute"><span class="dot dot-commute"></span>Trajet</h2>
+        <span class="meta" id="commute-meta"></span>
+      </div>
+      <div class="card-body" id="commute-body"></div>
+    </section>
+
+    <section class="card" id="card-agenda" data-block="agenda" aria-labelledby="h-agenda">
+      <div class="card-head">
+        <h2 id="h-agenda"><span class="dot dot-agenda"></span>Agenda</h2>
+        <span class="meta" id="agenda-meta"></span>
+      </div>
+      <div class="card-body" id="agenda-body"></div>
+    </section>
+
+    <section class="card" id="card-tasks" data-block="tasks" aria-labelledby="h-tasks">
+      <div class="card-head">
+        <h2 id="h-tasks"><span class="dot dot-tasks"></span>Tâches du jour</h2>
+        <span class="meta" id="tasks-meta"></span>
+      </div>
+      <form class="quick-add" id="task-form" hidden>
+        <input id="task-input" type="text" placeholder="Ajouter une tâche pour aujourd'hui…" autocomplete="off" enterkeyhint="done">
+        <button type="submit" aria-label="Ajouter">+</button>
+      </form>
+      <div class="card-body" id="tasks-body"></div>
+    </section>
+
+    <section class="card" id="card-deadlines" data-block="deadlines" aria-labelledby="h-deadlines">
+      <div class="card-head">
+        <h2 id="h-deadlines"><span class="dot dot-deadlines"></span>Échéances</h2>
+        <button class="add-btn" id="deadlines-add" aria-label="Ajouter une échéance">+</button>
+      </div>
+      <div class="card-body" id="deadlines-body"></div>
+    </section>
+
+    <section class="card" id="card-habits" data-block="habits" aria-labelledby="h-habits">
+      <div class="card-head">
+        <h2 id="h-habits"><span class="dot dot-habits"></span>Habitudes</h2>
+        <button class="add-btn" id="habits-add" aria-label="Ajouter une habitude">+</button>
+      </div>
+      <div class="card-body" id="habits-body"></div>
+    </section>
+
+    <section class="card" id="card-fuel" data-block="fuel" aria-labelledby="h-fuel">
+      <div class="card-head">
+        <h2 id="h-fuel"><span class="dot dot-fuel"></span><span id="fuel-title">Carburant</span></h2>
+        <span class="meta" id="fuel-meta"></span>
+      </div>
+      <div class="card-body" id="fuel-body"></div>
+    </section>
+
+    <section class="card" id="card-fillups" data-block="fillups" aria-labelledby="h-fillups">
+      <div class="card-head">
+        <h2 id="h-fillups"><span class="dot dot-fillups"></span>Mes pleins</h2>
+        <button class="add-btn" id="fillups-add" aria-label="Ajouter un plein">+</button>
+      </div>
+      <div class="card-body" id="fillups-body"></div>
+    </section>
+
+    <section class="card" id="card-budget" data-block="budget" aria-labelledby="h-budget">
+      <div class="card-head">
+        <h2 id="h-budget"><span class="dot dot-budget"></span>Budget</h2>
+        <button class="add-btn" id="budget-add" aria-label="Ajouter une dépense">+</button>
+      </div>
+      <div class="card-body" id="budget-body"></div>
+    </section>
+  </main>
+
+  <dialog id="settings">
+    <form method="dialog" id="settings-form">
+      <h2>Réglages</h2>
+      <p class="hint">Tout reste stocké sur ce téléphone uniquement.</p>
+
+      <fieldset>
+        <legend>Todoist</legend>
+        <label>Jeton API
+          <input name="todoistToken" type="password" autocomplete="off" placeholder="Todoist → Paramètres → Intégrations → Développeur">
+        </label>
+      </fieldset>
+
+      <fieldset id="google-fieldset">
+        <legend>Google Agenda</legend>
+        <label>ID client OAuth
+          <input name="googleClientId" type="text" autocomplete="off" placeholder="xxxx.apps.googleusercontent.com">
+        </label>
+        <label>Jours à afficher
+          <input name="agendaDays" type="number" min="1" max="14">
+        </label>
+        <button type="button" class="ghost" id="google-disconnect">Déconnecter Google</button>
+      </fieldset>
+
+      <fieldset>
+        <legend>Carburant</legend>
+        <label>Type
+          <select name="fuelType">
+            <option value="sp98">SP98</option>
+            <option value="e10">SP95-E10</option>
+            <option value="sp95">SP95</option>
+            <option value="gazole">Gazole</option>
+            <option value="e85">E85</option>
+            <option value="gplc">GPLc</option>
+          </select>
+        </label>
+        <label>Rayon de recherche (km)
+          <input name="fuelRadius" type="number" min="1" max="50">
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Trajet</legend>
+        <label>Adresse de la maison
+          <input name="homeAddress" type="text" autocomplete="off" placeholder="Ex. 12 rue des Lilas, Créteil">
+        </label>
+        <label>Adresse du travail
+          <input name="workAddress" type="text" autocomplete="off" placeholder="Ex. 5 avenue de France, Paris">
+        </label>
+        <label>Clé API TomTom (trafic)
+          <input name="tomtomKey" type="password" autocomplete="off" placeholder="developer.tomtom.com → clé gratuite">
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Budget</legend>
+        <label>Budget mensuel (€)
+          <input name="monthlyBudget" type="text" inputmode="decimal" placeholder="Ex. 1200">
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Blocs affichés</legend>
+        <div class="toggles" id="block-toggles"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Sauvegarde</legend>
+        <p class="hint">Les échéances, habitudes, dépenses et pleins sont stockés dans ce téléphone. Exporte une sauvegarde de temps en temps.</p>
+        <div class="row-btns">
+          <button type="button" class="ghost" id="export-btn">Exporter</button>
+          <button type="button" class="ghost" id="import-btn">Importer</button>
+          <input type="file" id="import-file" accept="application/json,.json" hidden>
+        </div>
+      </fieldset>
+
+      <div class="dialog-actions">
+        <button value="cancel" formnovalidate class="ghost">Annuler</button>
+        <button value="save" class="primary">Enregistrer</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
